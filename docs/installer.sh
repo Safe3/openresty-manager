@@ -110,18 +110,18 @@ add_repository() {
             if [ "$NEW_OS_VERSION" -ge "$v2" ]; then
                 wget -O - https://openresty.org/package/pubkey.gpg | gpg --dearmor -o /usr/share/keyrings/openresty.gpg
                 if [ "$OS_ARCH" = "x86_64" ]; then
-                    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/openresty.gpg] http://openresty.org/package/ubuntu $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/openresty.list > /dev/null
+                    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/openresty.gpg] https://openresty.org/package/ubuntu $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/openresty.list > /dev/null
                 else
-                    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/openresty.gpg] http://openresty.org/package/arm64/ubuntu $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/openresty.list > /dev/null
+                    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/openresty.gpg] https://openresty.org/package/arm64/ubuntu $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/openresty.list > /dev/null
                 fi
             elif [ "$NEW_OS_VERSION" -lt "$v3" ]; then
                 abort "The operating system version is too low"
             else
                 wget -O - https://openresty.org/package/pubkey.gpg | apt-key add -
                 if [ "$OS_ARCH" = "x86_64" ]; then
-                    echo "deb http://openresty.org/package/ubuntu $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/openresty.list
+                    echo "deb https://openresty.org/package/ubuntu $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/openresty.list
                 else
-                    echo "deb http://openresty.org/package/arm64/ubuntu $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/openresty.list
+                    echo "deb https://openresty.org/package/arm64/ubuntu $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/openresty.list
                 fi
             fi
             apt-get update
@@ -135,9 +135,9 @@ add_repository() {
             fi
             codename=`grep -Po 'VERSION="[0-9]+ \(\K[^)]+' /etc/os-release`
             if [ "$OS_ARCH" = "x86_64" ]; then                
-                echo "deb http://openresty.org/package/debian $codename openresty" | tee /etc/apt/sources.list.d/openresty.list
+                echo "deb https://openresty.org/package/debian $codename openresty" | tee /etc/apt/sources.list.d/openresty.list
             else
-                echo "deb http://openresty.org/package/arm64/debian $codename openresty" | tee /etc/apt/sources.list.d/openresty.list
+                echo "deb https://openresty.org/package/arm64/debian $codename openresty" | tee /etc/apt/sources.list.d/openresty.list
             fi
             apt-get update
             ;;
@@ -166,10 +166,10 @@ add_repository() {
             zypper --gpg-auto-import-keys refresh
             ;;
         alpine)
-            wget -O '/etc/apk/keys/admin@openresty.com-5ea678a6.rsa.pub' 'http://openresty.org/package/admin@openresty.com-5ea678a6.rsa.pub'
+            wget -O '/etc/apk/keys/admin@openresty.com-5ea678a6.rsa.pub' 'https://openresty.org/package/admin@openresty.com-5ea678a6.rsa.pub'
             . /etc/os-release
             MAJOR_VER=`echo $VERSION_ID | sed 's/\.[0-9]\+$//'`
-            echo "http://openresty.org/package/alpine/v$MAJOR_VER/main" | tee -a /etc/apk/repositories
+            echo "https://openresty.org/package/alpine/v$MAJOR_VER/main" | tee -a /etc/apk/repositories
             apk update
             ;;
         *)
